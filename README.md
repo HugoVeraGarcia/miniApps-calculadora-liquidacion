@@ -34,8 +34,8 @@ El build también lo vigila: si la asignación familiar deja de ser el 10 % de l
 RMV, avisa. La Ley 25129 la define como ese 10 %, así que **al subir la RMV hay
 que cambiar las dos**.
 
-A septiembre de 2026 la RMV sigue en S/ 1 130 (D.S. N.° 006-2024-TR). Hay un alza
-anunciada a S/ 1 300 sin decreto publicado: no se usa hasta que se oficialice.
+Desde el 1 de octubre de 2026 la RMV es S/ 1 230 (D.S. N.° 015-2026-TR, primer tramo).
+El segundo tramo, a S/ 1 300, se fijará con otro decreto en el primer semestre de 2027.
 
 ## Estructura
 

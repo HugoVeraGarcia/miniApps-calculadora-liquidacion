@@ -1,5 +1,11 @@
 const assert = require('node:assert/strict');
-const { calcularLiquidacionTotal, calcularDiasVacacionesGanados, calcularVacaciones, parseISO } = require('../js/engine.js');
+const { calcularLiquidacionTotal, calcularDiasVacacionesGanados, calcularVacaciones, parseISO, LEGAL_CONSTANTS_2026 } = require('../js/engine.js');
+
+// Los casos 2 y 4 se resolvieron a mano con la RMV de S/ 1 130 (asignacion
+// familiar S/ 113), la vigente hasta el 30/09/2026. Se fijan esas constantes
+// para que los casos sigan valiendo cuando la RMV cambie; el ultimo bloque
+// comprueba aparte que el motor usa la asignacion vigente.
+const RMV_1130 = { ...LEGAL_CONSTANTS_2026, RMV: 1130, ASIGNACION_FAMILIAR: 113 };
 
 function cerca(actual, esperado, tolerancia = 0.05) {
   return Math.abs(actual - esperado) <= tolerancia;
@@ -54,6 +60,7 @@ function verificar(nombre, actual, esperado, tolerancia = 0.05) {
     motivoCese: 'despido_arbitrario',
     tipoContrato: 'indeterminado',
     diasNoGozados: 30,
+    constants: RMV_1130,
   });
 
   console.log('\n--- Caso 2: Despido arbitrario, con variable y asignación ---');
@@ -113,7 +120,7 @@ function verificar(nombre, actual, esperado, tolerancia = 0.05) {
   verificar('Días por el año en curso', g.porRecordEnCurso, 19.8333, 0.001);
   verificar('Días ganados en total', g.total, 109.8333, 0.001);
 
-  const base = { fechaIngreso, fechaCese, sueldoBasico: 7800, recibeAsignacionFamiliar: true };
+  const base = { fechaIngreso, fechaCese, sueldoBasico: 7800, recibeAsignacionFamiliar: true, constants: RMV_1130 };
   const v = calcularVacaciones({ ...base, diasNoGozados: 32 });
   verificar('Valor de un día', v.valorDia, 263.7667, 0.001);
   // 7913/30 x 32 = 8.440,53. Y NADA mas: los 14 dias que si descanso no se
@@ -146,3 +153,14 @@ function verificar(nombre, actual, esperado, tolerancia = 0.05) {
 }
 
 console.log(process.exitCode === 1 ? '\nHay diferencias — revisar.' : '\nTodos los casos coinciden con el cálculo manual.');
+
+// --------------------------------------------------------------------------
+// Constantes vigentes: D.S. N.° 015-2026-TR (RMV S/ 1 230 desde el 01/10/2026)
+// --------------------------------------------------------------------------
+{
+  console.log('\n--- Constantes vigentes ---');
+  verificar('RMV', LEGAL_CONSTANTS_2026.RMV, 1230, 0);
+  verificar('Asignación familiar = 10 % de la RMV', LEGAL_CONSTANTS_2026.ASIGNACION_FAMILIAR, LEGAL_CONSTANTS_2026.RMV * 0.10, 0);
+  const v = calcularVacaciones({ fechaIngreso: parseISO('2025-01-01'), fechaCese: parseISO('2026-10-15'), sueldoBasico: 3000, recibeAsignacionFamiliar: true, diasNoGozados: 30 });
+  verificar('30 días con asignación vigente = 3000 + 123', v.total, 3123, 0.01);
+}

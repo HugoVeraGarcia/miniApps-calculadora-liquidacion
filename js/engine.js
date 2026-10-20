@@ -16,8 +16,8 @@
 // ---------------------------------------------------------------------------
 const LEGAL_CONSTANTS_2026 = {
   anio: 2026,
-  RMV: 1130, // D.S. N.° 006-2024-TR, vigente desde 01/01/2025
-  ASIGNACION_FAMILIAR: 113, // Ley 25129: 10% de la RMV vigente
+  RMV: 1230, // D.S. N.° 015-2026-TR, vigente desde 01/10/2026 (primer tramo; el segundo, a S/ 1300, saldrá por otro decreto en el 1er semestre de 2027)
+  ASIGNACION_FAMILIAR: 123, // Ley 25129: 10% de la RMV vigente
   BONO_EXTRAORDINARIO_ESSALUD: 0.09, // Ley 30334 / Ley 29351
   BONO_EXTRAORDINARIO_EPS: 0.0675, // Ley 30334 / Ley 29351
   TOPE_INDEMNIZACION_REMUNERACIONES: 12, // D.S. 003-97-TR, art. 38
@@ -25,7 +25,7 @@ const LEGAL_CONSTANTS_2026 = {
   PERIODO_PRUEBA_MESES_ESTANDAR: 3, // D.S. 003-97-TR, art. 10
   DIAS_VACACIONES_ANUALES: 30, // D. Leg. 713
   PLAZO_GOCE_VACACIONES_MESES: 12, // D.S. 012-92-TR, art. 23
-  fuente: 'Ver logica-calculo-liquidacion.md — constantes verificadas set-2026',
+  fuente: 'Ver logica-calculo-liquidacion.md — constantes verificadas oct-2026',
 };
 
 // ---------------------------------------------------------------------------

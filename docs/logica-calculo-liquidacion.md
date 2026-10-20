@@ -300,8 +300,8 @@ No incluye 1/6 de gratificación, CTS ni utilidades.
 
 | Constante | Valor 2026 | Base legal / fuente | Notas |
 |---|---|---|---|
-| RMV (Remuneración Mínima Vital) | S/ 1,130 | D.S. N.° 006-2024-TR, vigente desde 01/01/2025 | Hay anuncio de alza a S/ 1,300 pero sin decreto supremo publicado a set-2026; no usar hasta que se oficialice. |
-| Asignación familiar | S/ 113 | Ley 25129 (10% de la RMV) | El valor de S/ 102.50 que trae la especificación actual está desactualizado (correspondía a la RMV anterior de S/ 1,025); debe recalcularse como 10% de la RMV vigente. |
+| RMV (Remuneración Mínima Vital) | S/ 1,230 | D.S. N.° 015-2026-TR, vigente desde 01/10/2026 | Primer tramo. El segundo tramo (S/ 1,300) se fijará por otro decreto supremo en el primer semestre de 2027; no usar hasta que se publique. Valor anterior: S/ 1,130 (D.S. 006-2024-TR, 01/01/2025–30/09/2026). |
+| Asignación familiar | S/ 123 | Ley 25129 (10% de la RMV) | El valor de S/ 102.50 que trae la especificación actual está desactualizado (correspondía a la RMV anterior de S/ 1,025); debe recalcularse como 10% de la RMV vigente. |
 | Bonificación extraordinaria (EsSalud) | 9% | Ley 30334 / Ley 29351 | Sobre el monto de gratificación (regular o trunca). |
 | Bonificación extraordinaria (EPS) | 6.75% | Ley 30334 / Ley 29351 | Alternativa si el trabajador está afiliado a una EPS. |
 | Días de vacaciones por año | 30 días calendario | D. Leg. 713 | Sujeto a cumplir el récord vacacional (fuera de alcance v1: reglas de días mínimos laborados). |
