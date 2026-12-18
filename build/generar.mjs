@@ -343,7 +343,7 @@ function robots() {
   return `User-agent: *
 Allow: /
 
-${DOMINIO ? `Sitemap: ${abs('/sitemap.xml')}` : '# Sitemap: se añade al fijar el dominio en js/config.js'}
+# Sitemap retirado: sitio fuera del indice por ahora (X-Robots-Tag: noindex).
 `;
 }
 
@@ -400,6 +400,8 @@ function netlifyToml() {
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # Fuera del indice mientras se revisa microtools.lat para AdSense.
+    X-Robots-Tag = "noindex"
 `;
 }
 

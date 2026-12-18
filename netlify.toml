@@ -25,3 +25,5 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # Fuera del indice mientras se revisa microtools.lat para AdSense.
+    X-Robots-Tag = "noindex"

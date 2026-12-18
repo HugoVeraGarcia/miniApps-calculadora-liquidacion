@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://liquidacion.microtools.lat/sitemap.xml
+# Sitemap retirado: sitio fuera del indice por ahora (X-Robots-Tag: noindex).
